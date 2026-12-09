@@ -28,10 +28,7 @@ public final class Transformers {
      * @param <O> output elements type
      * @return A "flattened" list of the produced elements
      */
-    public static <I, O> List<O> flattenTransform(
-        final Iterable<? extends I> base,
-        final Function<I, ? extends Collection<? extends O>> transformer
-    ) {
+    public static <I, O> List<O> flattenTransform(final Iterable<? extends I> base, final Function<I, ? extends Collection<? extends O>> transformer) {
         final var result = new ArrayList<O>();
         for (final I input : Objects.requireNonNull(base, "The base iterable cannot be null")) {
             result.addAll(transformer.call(input));
@@ -54,8 +51,16 @@ public final class Transformers {
      * @return A transformed list where each input element is replaced with the produced elements
      */
     public static <I, O> List<O> transform(final Iterable<I> base, final Function<I, O> transformer) {
-        return null;
+        Objects.requireNonNull(base, "The base iterable cannot be null");//è buona norma fare questo controllo
+        Objects.requireNonNull(transformer, "The transformer function cannot be null");
+        List<O> transformedList = new ArrayList<>();
+        for (final I  input : base) {
+            transformedList.add(transformer.call(input));
+        }
+        return transformedList;
+        // return flattenTransform(base, input -> List.of(transformer.call(input)));
     }
+
 
     /**
      * A function that takes an iterable of collections, and returns a flatten list of the elements of the inner
@@ -69,9 +74,15 @@ public final class Transformers {
      * @param <I> type of the collection elements
      * @return A flattened list with the elements of each collection in the input
      */
-    public static <I> List<? extends I> flatten(final Iterable<? extends Collection<? extends I>> base) {
-        return null;
-    }
+    public static <I> List<I> flatten(final Iterable<? extends Collection<? extends I>> base) {
+        return flattenTransform(base, new Function<Collection<? extends I>, Collection<? extends I>>() {
+            @Override
+            public Collection<? extends I> call(final Collection<? extends I> input) {
+                // La funzione "identità" restituisce semplicemente la collezione così com'è
+                return input;
+            }
+    });
+}
 
     /**
      * A function that applies a test to each element of an {@link Iterable}, returning a list containing only the
@@ -87,9 +98,17 @@ public final class Transformers {
      * @return A list containing only the elements that passed the test
      */
     public static <I> List<I> select(final Iterable<I> base, final Function<I, Boolean> test) {
-        return null;
-    }
-
+        Objects.requireNonNull(base, "The base iterable cannot be null");
+        Objects.requireNonNull(test, "The test function cannot be null");
+        return flattenTransform(base, new Function<I, Collection<I>>() {
+            @Override 
+            public Collection<I> call(final I input) {
+                // 'input' è un singolo elemento di tipo I
+                // Se il test è true, restituiamo una lista con l'elemento, altrimenti una lista vuota
+                return test.call(input) ? List.of(input) : List.of();   
+            }
+    }); // <-- Qui chiudi la chiamata a flattenTransform con });
+}
     /**
      * A function that applies a test to each element of an {@link Iterable}, returning a list containing only the
      * elements that do not pass the test.
@@ -103,6 +122,14 @@ public final class Transformers {
      * @return A list containing only the elements that passed the test
      */
     public static <I> List<I> reject(final Iterable<I> base, final Function<I, Boolean> test) {
-        return null;
+        Objects.requireNonNull(base, "The base iterable cannot be null");
+        Objects.requireNonNull(test, "The test function cannot be null"); 
+        // Riutilizziamo select negando il risultato del test!
+        return select(base, new Function<I, Boolean>() {
+            @Override
+            public Boolean call(final I input) {
+                return !test.call(input); // <-- Negazione del test
+            }
+        });
     }
 }

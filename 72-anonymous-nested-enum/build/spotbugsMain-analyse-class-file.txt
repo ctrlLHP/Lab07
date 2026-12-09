@@ -1,0 +1,5 @@
+C:\Users\Paul\ProgrammiJava\lab07\72-anonymous-nested-enum\build\classes\java\main\it\unibo\functional\api\Function$1.class
+C:\Users\Paul\ProgrammiJava\lab07\72-anonymous-nested-enum\build\classes\java\main\it\unibo\functional\api\Function.class
+C:\Users\Paul\ProgrammiJava\lab07\72-anonymous-nested-enum\build\classes\java\main\it\unibo\functional\Transformers.class
+C:\Users\Paul\ProgrammiJava\lab07\72-anonymous-nested-enum\build\classes\java\main\it\unibo\nestedenum\MonthSorter.class
+C:\Users\Paul\ProgrammiJava\lab07\72-anonymous-nested-enum\build\classes\java\main\it\unibo\nestedenum\MonthSorterNested.class

@@ -6,7 +6,7 @@
 
 1. Implement the `IterableWithPolicy<T>` interface via a generic class with a constructor that takes an array of `T` elements.
 2. Leave the `setIterationPolicy` method empty (for now).
-3. Implement an inner class that implements the `Iterator<T>` interface so that it iterates over the elements of the array given to the constructor.
+3. Implement an inner class that implements the `Iterator<T>` interface so that it iterates over the elements of the array given to a constructor.
 4. Implement the `iterator()` method so that it returns an instance of the inner class.
 5. Test the implementation by running the `TestIterablePlain` class.
 

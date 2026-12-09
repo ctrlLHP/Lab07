@@ -5,6 +5,9 @@ import it.unibo.bank.api.BankAccount;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 /**
@@ -21,7 +24,9 @@ class TestStrictBankAccount {
      */
     @BeforeEach
     public void setUp() {
-        fail("To be implemented");
+        mRossi = new AccountHolder("Mario", "Rossi",0);
+        this.bankAccount = new StrictBankAccount(mRossi,0.0);
+        // fail("To be implemented");  se lascio questa non parte proprio il test quindi la creazione.
     }
 
     /**
@@ -29,15 +34,23 @@ class TestStrictBankAccount {
      */
     @Test
     public void testInitialization() {
-        fail("To be implemented");
+        assertEquals(0, mRossi.getUserID());
+        assertEquals(0.0,bankAccount.getBalance());
+        assertEquals(mRossi, bankAccount.getAccountHolder());
+        // fail("To be implemented");
     }
 
     /**
      * Perform a deposit of 100€, compute the management fees, and check that the balance is correctly reduced.
      */
-    @Test
+    @Test 
     public void testManagementFees() {
-        fail("To be implemented");
+        final int userId = mRossi.getUserID();
+        bankAccount.deposit(userId, 100);
+        bankAccount.chargeManagementFees(userId);
+        final double expectedFee = SimpleBankAccount.MANAGEMENT_FEE + StrictBankAccount.TRANSACTION_FEE;
+        assertEquals(100.0 - expectedFee, bankAccount.getBalance());
+        assertEquals(0, bankAccount.getTransactionsCount());
     }
 
     /**
@@ -45,7 +58,20 @@ class TestStrictBankAccount {
      */
     @Test
     public void testNegativeWithdraw() {
-        fail("To be implemented");
+        final int userId = mRossi.getUserID();
+        final int withdrawNegative = -1;
+        bankAccount.deposit(userId, 100);
+        try {
+            bankAccount.withdraw(userId, withdrawNegative);
+            fail("Expected IllegalArgumentException to be thrown");
+        } catch (final IllegalArgumentException ex) {
+            // Tutto ok: l'eccezione attesa è stata lanciata
+        }
+        //Si può fare cosi ma si potrebbe anche usaere assertThrow ma dovresti usare una lambda.
+        
+        // assertThrows(IllegalArgumentException.class,
+        //     () -> bankAccount.withdraw(userId, withdrawNegative)
+        //);
     }
 
     /**
@@ -53,6 +79,14 @@ class TestStrictBankAccount {
      */
     @Test
     public void testWithdrawingTooMuch() {
-        fail("To be implemented");
+        final int userId = mRossi.getUserID();
+        final double excessAmount = bankAccount.getBalance()+1;
+        try{
+            bankAccount.withdraw(userId, excessAmount);
+            fail("Withdrawing more money than you have on the account is not allowed");
+        } catch (final IllegalArgumentException ex) {
+            //test ok.
+        }
+        //fail("To be implemented");
     }
 }

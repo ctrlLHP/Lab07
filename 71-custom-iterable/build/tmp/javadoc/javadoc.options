@@ -1,0 +1,14 @@
+-classpath 'C:\\Users\\Paul\\ProgrammiJava\\lab07\\71-custom-iterable\\build\\classes\\java\\main;C:\\Users\\Paul\\ProgrammiJava\\lab07\\71-custom-iterable\\build\\resources\\main'
+-quiet 
+-d 'C:\\Users\\Paul\\ProgrammiJava\\lab07\\71-custom-iterable\\build\\docs\\javadoc'
+-windowtitle '71-custom-iterable API'
+-doctitle '71-custom-iterable API'
+-notimestamp 
+'C:\\Users\\Paul\\ProgrammiJava\\lab07\\71-custom-iterable\\src\\main\\java\\it\\unibo\\inner\\api\\IterableWithPolicy.java'
+'C:\\Users\\Paul\\ProgrammiJava\\lab07\\71-custom-iterable\\src\\main\\java\\it\\unibo\\inner\\api\\Predicate.java'
+'C:\\Users\\Paul\\ProgrammiJava\\lab07\\71-custom-iterable\\src\\main\\java\\it\\unibo\\inner\\Impl\\IterableWithPolicyImpl.java'
+'C:\\Users\\Paul\\ProgrammiJava\\lab07\\71-custom-iterable\\src\\main\\java\\it\\unibo\\inner\\test\\api\\Product.java'
+'C:\\Users\\Paul\\ProgrammiJava\\lab07\\71-custom-iterable\\src\\main\\java\\it\\unibo\\inner\\test\\Assertions.java'
+'C:\\Users\\Paul\\ProgrammiJava\\lab07\\71-custom-iterable\\src\\main\\java\\it\\unibo\\inner\\test\\impl\\ProductImpl.java'
+'C:\\Users\\Paul\\ProgrammiJava\\lab07\\71-custom-iterable\\src\\main\\java\\it\\unibo\\inner\\TestIterablePlain.java'
+'C:\\Users\\Paul\\ProgrammiJava\\lab07\\71-custom-iterable\\src\\main\\java\\it\\unibo\\inner\\TestIterableWithPolicy.java'
